@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { ProLayout } from "@ant-design/pro-layout";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
+  AuditOutlined,
   HomeOutlined,
   SolutionOutlined,
   HistoryOutlined,
@@ -66,7 +67,9 @@ const Sidebar = () => {
   const currentPath = location.pathname;
   
   // Define selected keys based on current path
-  const selectedKeys = [currentPath];
+  // A ticket (/applications/12) keeps its list highlighted in the menu
+  const menuPath = currentPath.startsWith("/applications/") ? "/applications" : currentPath;
+  const selectedKeys = [menuPath];
   
   // Leaves keep their real routes; groups use a "/section/*" key that is never navigated to.
   const menuData = [
@@ -81,6 +84,7 @@ const Sidebar = () => {
       icon: <TeamOutlined />,
       children: [
         { path: "/prodesk-therapists", name: "Therapists", icon: <SolutionOutlined /> },
+        { path: "/applications", name: "Applications", icon: <AuditOutlined /> },
         { path: "/therapist-resources", name: "Therapist Resources", icon: <MedicineBoxOutlined /> },
         { path: "/consent-logs", name: "Consent Logs", icon: <SafetyCertificateOutlined /> },
         { path: "/accountsDeactivation", name: "Accounts Deactivated", icon: <StopOutlined /> },
@@ -123,7 +127,7 @@ const Sidebar = () => {
   ];
 
   // Open the section that contains the current page; users can toggle others freely.
-  const activeSection = menuData.find(g => g.children?.some(c => c.path === currentPath))?.path;
+  const activeSection = menuData.find(g => g.children?.some(c => c.path === menuPath))?.path;
   const [openKeys, setOpenKeys] = useState(activeSection ? [activeSection] : []);
 
   useEffect(() => {

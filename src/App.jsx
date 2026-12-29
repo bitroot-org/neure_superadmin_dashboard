@@ -32,6 +32,8 @@ import FAQ from "./pages/FAQ/FAQ";
 import ActivityHistory from "./pages/ActivityHistory/ActivityHistory";
 import Superadmins from "./pages/Superadmins/Superadmins";
 import ProDeskTherapists from "./pages/ProDeskTherapists/ProDeskTherapists";
+import Applications from "./pages/Applications/Applications";
+import ApplicationTicket from "./pages/Applications/ApplicationTicket";
 import ProdeskNotifications from "./pages/ProdeskNotifications/ProdeskNotifications";
 import ProdeskMaintenance from "./pages/ProdeskMaintenance/ProdeskMaintenance";
 import TherapistResources from "./pages/TherapistResources/TherapistResources";
@@ -215,6 +217,8 @@ const ThemedApp = () => {
             {/* <Route path="/announcements" element={<Announcements />} /> */}
             {/* <Route path="/rewards" element={<Rewards />} /> */}
             <Route path="/prodesk-therapists" element={<ProDeskTherapists />} />
+            <Route path="/applications" element={<Applications />} />
+            <Route path="/applications/:id" element={<ApplicationTicket />} />
             <Route path="/prodesk-notifications" element={<ProdeskNotifications />} />
             <Route path="/prodesk-maintenance" element={<ProdeskMaintenance />} />
             <Route path="/therapist-resources" element={<TherapistResources />} />

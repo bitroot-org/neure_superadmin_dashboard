@@ -1415,3 +1415,21 @@ export const prodeskSetMaintenanceMode = async (data) => {
 };
 
 
+
+// ─── Therapy Platform applications (verification team) ─────────────────────
+const prodeskAdminPost = async (path, body = {}) => {
+  try {
+    const response = await api.post(`/prodesk-admin/${path}`, body);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || error;
+  }
+};
+export const prodeskGetApplications = (params = {}) =>
+  prodeskAdminPost('get-applications', { status: params.status || 'needs_review', search: params.search || '', page: params.page || 1, limit: params.limit || 20 });
+export const prodeskGetApplication = (application_id) => prodeskAdminPost('get-application', { application_id });
+export const prodeskStartApplicationReview = (application_id, take = false) => prodeskAdminPost('start-application-review', { application_id, take });
+export const prodeskSaveApplicationCheck = (data) => prodeskAdminPost('save-application-check', data);
+export const prodeskAddApplicationNote = (application_id, note) => prodeskAdminPost('add-application-note', { application_id, note });
+export const prodeskGetApplicationDocumentLink = (document_id) => prodeskAdminPost('get-application-document-link', { document_id });
+export const prodeskDecideApplication = (data) => prodeskAdminPost('decide-application', data);
